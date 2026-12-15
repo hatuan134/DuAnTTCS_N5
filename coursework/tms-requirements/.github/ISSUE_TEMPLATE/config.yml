@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Traceability Matrix
+    url: https://github.com/hatuan134/DuAnTTCS_N5/blob/docs/tms-chapter-5-3-5-4/coursework/tms-requirements/docs/traceability.md
+    about: Xem ánh xạ NEED-FEAT-UC-SUPL (bản minh họa)
+  - name: Hướng dẫn thiết lập dự án TMS
+    url: https://github.com/hatuan134/DuAnTTCS_N5/blob/docs/tms-chapter-5-3-5-4/coursework/tms-requirements/README.md
+    about: Các bước để tạo GitHub Project và hoàn thành bài thực hành
