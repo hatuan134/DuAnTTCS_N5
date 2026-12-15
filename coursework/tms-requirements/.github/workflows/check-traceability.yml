@@ -1,0 +1,29 @@
+name: TMS Check Traceability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * 1"
+permissions:
+  issues: read
+jobs:
+  audit-use-cases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report UC issues without FEAT references
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "## UC traceability audit" >> "$GITHUB_STEP_SUMMARY"
+          issues=$(gh issue list --repo "$REPO" --state all --label use-case --limit 1000 --json number,title,body)
+          count=$(jq 'length' <<< "$issues")
+          echo "UC scanned: $count" >> "$GITHUB_STEP_SUMMARY"
+          missing=$(jq -r '.[] | select((.body // "" | test("FEAT[- ]?[0-9]+|FEAT issue: *#[0-9]+";"i")) | not) | "- #\(.number): \(.title)"' <<< "$issues")
+          if [[ -n "$missing" ]]; then
+            printf "%s\n" "$missing" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::UC without FEAT ID or linked parent"
+            exit 1
+          fi
+          echo "All UC issues have a FEAT reference (text-based check)." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,17 @@
+name: TMS Auto-label new requirement
+on:
+  issues:
+    types: [opened, reopened]
+permissions:
+  issues: write
+jobs:
+  label-new-issue:
+    if: ${{ !contains(github.event.issue.labels.*.name, 'bug') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label non-bug issues for BA analysis
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --add-label "needs-analysis"
